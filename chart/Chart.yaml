@@ -2,8 +2,8 @@ apiVersion: v2
 name: ilias
 description: ILIAS LMS deployment
 type: application
-version: 1.2.0
-appVersion: "11.5"
+version: 1.2.1
+appVersion: "11.6"
 icon: https://upload.wikimedia.org/wikipedia/commons/8/8a/Logo_ILIAS.svg
 home: https://codeberg.org/pwurbs/ilias-chart
 sources:
@@ -23,8 +23,14 @@ annotations:
   artifacthub.io/license: Apache-2.0
   artifacthub.io/changes: |
     - kind: changed
-      description: Moved ilserver into the ilias pod as a second container, so the shared volumes no longer need a pod affinity between ilias and ilserver that delayed rescheduling, only ilias-cron still follows ilias. NetworkPolicies or monitoring that select the <release>-ilserver pods must select the ilias pod instead
-  artifacthub.io/containsSecurityUpdates: "false"
+      description: ILIAS image updated to 11.6
+    - kind: changed
+      description: An empty lost+found in the ilias-public volume is removed at each start, because the ILIAS 11.6 setup aborts next to it
+    - kind: changed
+      description: MariaDB image updated to 12.3.4
+    - kind: added
+      description: Added value mariadb.autoUpgrade (default true), which upgrades the MariaDB system tables automatically after a change of the MariaDB major or minor version
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/links: |
     - name: Support
       url: https://codeberg.org/pwurbs/ilias-chart/issues

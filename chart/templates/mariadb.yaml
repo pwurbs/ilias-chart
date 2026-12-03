@@ -58,6 +58,10 @@ spec:
                 secretKeyRef:
                   name: {{ include "ilias.secretName" . }}
                   key: {{ include "ilias.secretKeyIliasDbPassword" . }}
+            {{- if .Values.mariadb.autoUpgrade }}
+            - name: MARIADB_AUTO_UPGRADE
+              value: "1"
+            {{- end }}
           resources: {{- toYaml .Values.resources.mariadb | nindent 12 }}
           startupProbe:
             exec:

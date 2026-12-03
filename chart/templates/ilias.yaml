@@ -51,6 +51,9 @@ spec:
               # The same applies to the two config files the ilserver entrypoint writes.
               touch /writable-config/ilias.ini.php /writable-config/ilServer.properties
               {{- end }}
+              # The ILIAS setup (11.6+) aborts if the web data dir holds more than one directory,
+              # which an ext4 volume's lost+found makes true. rmdir keeps a non-empty one.
+              if [ -d /ilias-public/lost+found ]; then rmdir /ilias-public/lost+found || true; fi
           env:
             - name: ILIAS_DB_PASSWORD
               valueFrom:
@@ -71,6 +74,8 @@ spec:
           volumeMounts:
             - name: ilias-writable-etc
               mountPath: /writable-etc
+            - name: ilias-public
+              mountPath: /ilias-public
             {{- if .Values.ilserver.enabled }}
             - name: ilserver-config
               mountPath: /writable-config

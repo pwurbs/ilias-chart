@@ -18,7 +18,7 @@
             },
             "tag": {
               "type": "string",
-              "default": "11.5-php8.4-apache",
+              "default": "11.6-php8.4-apache",
               "description": "ILIAS image tag."
             },
             "pullPolicy": {
@@ -39,7 +39,7 @@
             },
             "tag": {
               "type": "string",
-              "default": "12.3.3",
+              "default": "12.3.4",
               "description": "MariaDB image tag."
             },
             "pullPolicy": {
@@ -204,6 +204,11 @@
           "type": "string",
           "default": "ilias",
           "description": "MariaDB user ILIAS connects as."
+        },
+        "autoUpgrade": {
+          "type": "boolean",
+          "default": true,
+          "description": "Set MARIADB_AUTO_UPGRADE, so after a change of the MariaDB major or minor version the image entrypoint backs up the system tables and runs mariadb-upgrade before the server starts."
         }
       }
     },

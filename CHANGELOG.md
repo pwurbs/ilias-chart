@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+- ILIAS image updated to 11.6 (contains security fixes)
+- MariaDB image updated to 12.3.4 (contains security fixes)
+- Added value `mariadb.autoUpgrade` (default `true`), which upgrades the MariaDB system tables automatically after a change of the MariaDB major or minor version
+- An empty `lost+found` in the `ilias-public` volume is removed at each start, because the ILIAS 11.6 setup aborts next to it
+
 ## 1.2.0
 - Moved `ilserver` into the `ilias` pod as a second container, so the shared volumes no longer need a pod affinity between `ilias` and `ilserver` that delayed rescheduling, only `ilias-cron` still follows `ilias`. NetworkPolicies or monitoring that select the `<release>-ilserver` pods must select the `ilias` pod instead
 

@@ -31,7 +31,7 @@ Available versions: [codeberg.org/pwurbs/-/packages](https://codeberg.org/pwurbs
 
 Since `ilserver` runs in the `ilias` pod, updating it restarts the web interface too. It has no readiness probe, so a short `ilserver` outage doesn't take the web interface offline, but an `ilserver` that keeps crashing does.
 
-`ilias` has a `wait-for-db` init container that polls via `mariadb -e "SELECT 1"` until MariaDB is reachable before the actual container starts — avoids failed attempts when all pods start at the same time.
+`ilias` has a `wait-for-db` init container that polls via `mariadb -e "SELECT 1"` until MariaDB is reachable before the actual container starts — avoids failed attempts when all pods start at the same time. It also removes an empty `lost+found` from the `ilias-public` volume, because the ILIAS setup (11.6+) aborts if the web data directory holds more than one directory. A non-empty `lost+found` (files recovered by `fsck`) stays, and the setup then fails until you have checked and removed it.
 
 ## Configuration
 
@@ -133,6 +133,25 @@ So, we recommend to create a dedicated cron-user (instead of using root), assign
 ### autoSetup
 
 With `autoSetup: "1"`, the container entrypoint checks on **every** start whether the `settings` table exists: if it's empty, a **fresh install** runs (risk if the DB is accidentally empty or misconnected); if ILIAS is already installed, `cli/setup.php update -y` runs automatically without manual confirmation. So keep it at `"0"` in normal operation, and only set it to `"1"` briefly for the initial install/update, then reset it.
+
+### Database version
+
+The chart defaults to MariaDB 12.3 LTS.
+
+- ILIAS 11 officially supports MariaDB 10.5 – 11.8. MariaDB 12.3 is not on that list.
+- ILIAS 12 officially supports MariaDB 11.4 – 12.3.
+
+New installations that need a strictly supported setup for ILIAS 11 can pin an older version **before the first install**:
+
+```yaml
+images:
+  mariadb:
+    tag: "11.8.10"
+```
+
+With `mariadb.autoUpgrade: true` (default), raising the major or minor version later (e.g. 12.3 → 13.0) upgrades the MariaDB system tables automatically at the next start, after backing them up into the data directory. Patch updates (e.g. 12.3.3 → 12.3.4) need no upgrade.
+
+**Existing installations: never lower the image tag.** MariaDB can't be downgraded in place. Starting an older server on a data directory written by a newer one fails or leaves the database inconsistent. To downgrade, dump the ILIAS database (`mariadb.database`, not the `mysql` system database) with `mariadb-dump`, install a new release with the older version and restore the dump.
 
 ### Branding
 

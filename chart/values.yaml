@@ -1,11 +1,11 @@
 images:
   ilias:
     repository: srsolutions/ilias
-    tag: 11.5-php8.4-apache
+    tag: 11.6-php8.4-apache
     pullPolicy: IfNotPresent
   mariadb:
     repository: mariadb
-    tag: "12.3.3"
+    tag: "12.3.4"
     pullPolicy: IfNotPresent
   ilserver:
     # ILIAS Java server for certificate/PDF generation
@@ -75,6 +75,10 @@ cron:
 mariadb:
   database: ilias
   user: ilias
+  # After a change of the MariaDB major or minor version (e.g. 12.3 -> 13.0), the image entrypoint
+  # backs up the system tables into the data directory and runs `mariadb-upgrade` before the
+  # server starts. Patch updates (12.3.3 -> 12.3.4) need no upgrade and are not affected.
+  autoUpgrade: true
 
 ingress:
   host: ""             # e.g. ilias.example.com — set in your own values override file
