@@ -171,6 +171,8 @@ spec:
                   key: {{ include "ilias.secretKeyIliasRootPassword" . }}
             - name: ILIAS_MAX_UPLOAD_SIZE
               value: {{ .Values.ilias.maxUploadSize }}
+            - name: ILIAS_SESSION_LIFETIME
+              value: {{ .Values.ilias.sessionLifetime | quote }}
           startupProbe:
             httpGet:
               path: /health.php

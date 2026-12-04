@@ -93,6 +93,12 @@
           "default": "5000M",
           "description": "Maximum upload size accepted by ILIAS/PHP."
         },
+        "sessionLifetime": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1800,
+          "description": "Session lifetime in seconds, passed to the ILIAS image as ILIAS_SESSION_LIFETIME."
+        },
         "autoSetup": {
           "type": "string",
           "enum": ["0", "1"],

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2
+- Added value `ilias.sessionLifetime` (default `1800` seconds), which sets how long an idle session stays valid
+
 ## 1.2.1
 - ILIAS image updated to 11.6 (contains security fixes)
 - MariaDB image updated to 12.3.4 (contains security fixes)

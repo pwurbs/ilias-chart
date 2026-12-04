@@ -17,6 +17,7 @@ ilias:
   httpPath: ""         # e.g. https://ilias.example.com — set in your own values override file
   timezone: Europe/Berlin
   maxUploadSize: 5000M
+  sessionLifetime: 1800 # Seconds a session may stay idle before ILIAS logs the user out
   autoSetup: "0" # Safe default. Set to "1" temporarily for the initial install or an ILIAS update, in your own values override file
 
 secrets:

@@ -12,6 +12,7 @@ A change to values, templates or behaviour is done only with all four of these, 
 2. CHANGELOG.md: a new `## <version>` section at the top, one line per change.
 3. chart/Chart.yaml `annotations.artifacthub.io/changes`: replaced with this release's entries only
    (`kind: added|changed|fixed|removed`) — Artifact Hub shows it as the current version's changelog.
+   `artifacthub.io/containsSecurityUpdates` stays in place, set to `"true"` or `"false"` for this release.
 4. chart/values.schema.json: a block for every new or changed values.yaml key, in the structure of
    the existing sections (`type`, `default`, `description` per leaf).
 

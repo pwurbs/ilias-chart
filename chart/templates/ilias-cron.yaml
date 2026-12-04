@@ -93,6 +93,9 @@ spec:
                   value: {{ .Values.ilias.timezone }}
                 - name: ILIAS_MAX_UPLOAD_SIZE
                   value: {{ .Values.ilias.maxUploadSize }}
+                # Same value as in the ilias pod: each run rewrites client.ini.php on the shared volume.
+                - name: ILIAS_SESSION_LIFETIME
+                  value: {{ .Values.ilias.sessionLifetime | quote }}
               securityContext:
                 allowPrivilegeEscalation: false
                 capabilities:
